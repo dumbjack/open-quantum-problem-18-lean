@@ -1,0 +1,69 @@
+version: "v0.4"
+
+project:
+  name: "Open Quantum Problem 18 (Two-Qubit Bi-Negativity) in Lean 4"
+  description: >-
+    Unconditional Lean 4.36.0 formalization of Satoshi Ishizaka's 2004 theorem
+    resolving Open Quantum Problem 18 (OpenQuantumProblem18.qubit_binegativity):
+    for every two-qubit density matrix sigma, the partial transpose of the
+    absolute value of its partial transpose, |sigma^{T_2}|^{T_2}, is positive
+    semidefinite. The proof formalizes the at-most-one-negative-eigenvalue
+    criterion for two-qubit partial transposes, the SL(2, C) x SL(2, C)
+    trace-minimization and SO(3)/SU(2) Bell-diagonal normal form for rank-3
+    operators with entangled kernel, the determinant-one Kronecker-plus-SWAP
+    positivity reduction, and the rank-3 perturbation limit epsilon -> 0+.
+    Matches FormalConjectures/OpenQuantumProblems/18.lean in
+    google-deepmind/formal-conjectures.
+  authors: ["洪浩淼 (Hong Haomiao)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
+
+classification:
+  arxiv: ["quant-ph", "math.FA"]
+  msc2020: ["81P40", "15B48", "15A69"]
+
+sources:
+  - title: "Binegativity and geometry of entangled states in two qubits"
+    authors: ["Satoshi Ishizaka"]
+    location: "https://arxiv.org/abs/quant-ph/0308056"
+    type: "paper"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: "Physical Review A 69, 020301(R) (2004); proves that |sigma^{T_2}|^{T_2} >= 0 for all two-qubit density matrices sigma."
+  - title: "Asymptotic relative entropy of entanglement for orthogonally invariant states"
+    authors: ["Koenraad Audenaert", "Bart De Moor", "Karl Gerd H. Vollbrecht", "Reinhard F. Werner"]
+    location: "https://arxiv.org/abs/quant-ph/0204143"
+    type: "paper"
+    relationship: cites
+    author_endorsement: not-contacted
+    note: "Physical Review A 66, 032310 (2002); posed the qubit bi-negativity problem (Open Quantum Problem 18)."
+  - title: "Open Quantum Problems #18: Qubit bi-negativity"
+    location: "https://oqp.iqoqi.oeaw.ac.at/qubit-bi-negativity"
+    type: "website"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: "IQOQI Vienna Open Quantum Problems list entry for Problem 18."
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/OpenQuantumProblems/18.lean)"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/18.lean"
+    type: "repository"
+    relationship: adapts
+    note: "Reference Formal Conjectures statement; Challenge.lean mirrors OpenQuantumProblem18.IsDensityMatrix, OpenQuantumProblem18.partialTranspose, and OpenQuantumProblem18.qubit_binegativity verbatim."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/18.lean"
+    relationship: adapts
+    note: "Source of the Lean statement and its terminology. The proof is external to Formal Conjectures."
+
+status:
+  sorry_count: 0
+  axioms_verified: true
+  permitted_axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+build:
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  command: "lake build"
+
+automation:
+  assisted: true
+  tools: ["Gemini"]
